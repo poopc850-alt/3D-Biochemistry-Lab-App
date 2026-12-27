@@ -151,7 +151,7 @@ export function SignalingDiagram({ lang, onJumpToComplex }: SignalingDiagramProp
                     </span>
                   </div>
                   <span
-                    className={`mt-2 text-xs font-bold leading-snug ${
+                    className={`mt-2 text-xs font-bold leading-relaxed ${
                       isActive ? 'text-[var(--lab-accent)]' : 'text-[var(--lab-ink)]'
                     }`}
                   >
@@ -190,6 +190,7 @@ export function SignalingDiagram({ lang, onJumpToComplex }: SignalingDiagramProp
           <svg
             viewBox="0 0 360 195"
             className="my-2 h-44 w-full"
+            style={{ fontFamily: "'Sarabun', 'TH Sarabun New', 'TH SarabunPSK', sans-serif" }}
             role="img"
             aria-label="Cereal aleurone GA3 signaling schematic"
           >

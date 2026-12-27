@@ -338,7 +338,7 @@ export function ThaiCropsExplorer({ lang, theme }: ThaiCropsExplorerProps) {
               <XAxis
                 dataKey="shortName"
                 stroke={chartColors.axis}
-                tick={{ fontSize: 10 }}
+                tick={{ fontSize: 10.5, fontFamily: "'Sarabun', sans-serif" }}
                 interval={0}
               />
               <YAxis
@@ -360,13 +360,14 @@ export function ThaiCropsExplorer({ lang, theme }: ThaiCropsExplorerProps) {
                               : '100k'
                 }
                 stroke={chartColors.axis}
-                tick={{ fontSize: 11 }}
+                tick={{ fontSize: 11, fontFamily: "'Sarabun', sans-serif" }}
                 label={{
                   value: 'GA3 (ng/mL, log₁₀)',
                   angle: -90,
                   position: 'insideLeft',
                   fill: chartColors.axis,
                   fontSize: 11,
+                  fontFamily: "'Sarabun', sans-serif",
                 }}
               />
               {/* Shaded Linear Bioassay Window: log10(0.35) = -0.46 to log10(34.64) = 1.54 */}
@@ -385,6 +386,7 @@ export function ThaiCropsExplorer({ lang, theme }: ThaiCropsExplorerProps) {
                   position: 'insideTopLeft',
                   fill: chartColors.emerald,
                   fontSize: 11,
+                  fontFamily: "'Sarabun', sans-serif",
                 }}
               />
               <Tooltip
@@ -393,6 +395,7 @@ export function ThaiCropsExplorer({ lang, theme }: ThaiCropsExplorerProps) {
                   borderColor: chartColors.tooltipBorder,
                   borderRadius: 12,
                   fontSize: 12,
+                  fontFamily: "'Sarabun', sans-serif",
                 }}
                 formatter={(_value, _name, item) => {
                   const row = item.payload as {

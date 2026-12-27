@@ -2,9 +2,30 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+ * Optional local TH Sarabun New (Government / OBEC official font) override.
+ * Drop THSarabunNew.woff2 (and optional bold/italic files) into /public/fonts/
+ * and uncomment the @font-face rules below to prioritize local font assets.
+ *
+ * @font-face {
+ *   font-family: 'TH Sarabun New';
+ *   src: url('/fonts/THSarabunNew.woff2') format('woff2');
+ *   font-weight: 400;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ * @font-face {
+ *   font-family: 'TH Sarabun New';
+ *   src: url('/fonts/THSarabunNew-Bold.woff2') format('woff2');
+ *   font-weight: 700;
+ *   font-style: normal;
+ *   font-display: swap;
+ * }
+ */
+
 @theme {
-  --font-sans: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'Sarabun', 'TH Sarabun New', 'TH SarabunPSK', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 :root {
@@ -43,11 +64,29 @@
 
 @layer base {
   html {
-    font-family: var(--font-sans);
+    font-family: 'Sarabun', 'TH Sarabun New', 'TH SarabunPSK', sans-serif;
     background-color: var(--lab-canvas);
     color: var(--lab-ink);
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Language-aware Thai readability for TH Sarabun (smaller x-height, taller vowels/tone marks) */
+  html[lang="th"] {
+    font-family: 'Sarabun', 'TH Sarabun New', 'TH SarabunPSK', sans-serif;
+    font-size: 106%;
+    line-height: 1.65;
+  }
+
+  html[lang="th"] body {
+    line-height: 1.65;
+  }
+
+  /* Prevent horizontal ellipsis truncation from clipping Thai upper tone marks or lower vowels */
+  html[lang="th"] .truncate {
+    line-height: 1.55;
+    padding-block: 0.125rem;
+    margin-block: -0.125rem;
   }
 
   body {
@@ -77,6 +116,14 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Recharts & SVG chart labels match Sarabun cleanly */
+.recharts-wrapper,
+.recharts-wrapper text,
+.recharts-default-tooltip,
+.recharts-legend-item-text {
+  font-family: 'Sarabun', 'TH Sarabun New', 'TH SarabunPSK', sans-serif;
 }
 
 /* Precision scientific range slider */
@@ -116,7 +163,7 @@ input[type="range"].lab-slider::-moz-range-thumb {
   cursor: pointer;
 }
 
-/* KaTeX theme harmony */
+/* KaTeX theme harmony — intentionally preserve native KaTeX math font families */
 .katex {
   font-size: 1.03em;
   color: inherit;

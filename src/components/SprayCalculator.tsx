@@ -707,7 +707,7 @@ export function SprayCalculator({ lang }: SprayCalculatorProps) {
         <div className="overflow-x-auto">
           <table id="spray-dilution-table" className="w-full min-w-[740px] border-collapse text-left text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-[var(--lab-border)] bg-[var(--lab-elevated)] text-[11px] font-bold uppercase tracking-wider text-[var(--lab-ink-muted)]">
+              <tr className="border-b border-[var(--lab-border)] bg-[var(--lab-elevated)] text-xs font-bold tracking-wide text-[var(--lab-ink-muted)]">
                 <th className="px-4 py-3">{lang === 'th' ? 'กลุ่ม' : 'Group'}</th>
                 <th className="px-3 py-3 text-right">{lang === 'th' ? 'ขนาดยา (mg/kg)' : 'Dose (mg/kg)'}</th>
                 <th className="px-3 py-3 text-right">{lang === 'th' ? 'สเปรย์ (mg/L)' : 'Spray (mg/L)'}</th>

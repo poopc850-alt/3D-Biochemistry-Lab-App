@@ -305,25 +305,27 @@ export function VirtualSimulator({ lang, theme }: VirtualSimulatorProps) {
               <XAxis
                 dataKey="dose"
                 stroke={chartColors.axis}
-                tick={{ fontSize: 11 }}
+                tick={{ fontSize: 11, fontFamily: "'Sarabun', sans-serif" }}
                 label={{
                   value: lang === 'th' ? 'ขนาด GA3 (mg/kg เมล็ด)' : 'GA3 Dose (mg/kg grain)',
                   position: 'insideBottom',
                   offset: -16,
                   fill: chartColors.axis,
                   fontSize: 11,
+                  fontFamily: "'Sarabun', sans-serif",
                 }}
               />
               <YAxis
                 domain={[0, 340]}
                 stroke={chartColors.axis}
-                tick={{ fontSize: 11 }}
+                tick={{ fontSize: 11, fontFamily: "'Sarabun', sans-serif" }}
                 label={{
                   value: 'U/g',
                   angle: -90,
                   position: 'insideLeft',
                   fill: chartColors.axis,
                   fontSize: 11,
+                  fontFamily: "'Sarabun', sans-serif",
                 }}
               />
               <Tooltip
@@ -332,9 +334,14 @@ export function VirtualSimulator({ lang, theme }: VirtualSimulatorProps) {
                   borderColor: chartColors.tooltipBorder,
                   borderRadius: 12,
                   fontSize: 12,
+                  fontFamily: "'Sarabun', sans-serif",
                 }}
               />
-              <Legend verticalAlign="top" height={34} wrapperStyle={{ fontSize: 12 }} />
+              <Legend
+                verticalAlign="top"
+                height={38}
+                wrapperStyle={{ fontSize: 12, fontFamily: "'Sarabun', sans-serif" }}
+              />
               {!heatPretreatment && (
                 <ReferenceLine
                   y={120}
@@ -348,6 +355,7 @@ export function VirtualSimulator({ lang, theme }: VirtualSimulatorProps) {
                     position: 'insideBottomLeft',
                     fill: chartColors.crimson,
                     fontSize: 11,
+                    fontFamily: "'Sarabun', sans-serif",
                   }}
                 />
               )}
@@ -535,19 +543,20 @@ export function VirtualSimulator({ lang, theme }: VirtualSimulatorProps) {
                 <XAxis
                   dataKey="hour"
                   stroke={chartColors.axis}
-                  tick={{ fontSize: 11 }}
+                  tick={{ fontSize: 11, fontFamily: "'Sarabun', sans-serif" }}
                   label={{
                     value: lang === 'th' ? 'เวลา (ชั่วโมง ที่ 30 °C)' : 'Time (hours at 30 °C)',
                     position: 'insideBottom',
                     offset: -16,
                     fill: chartColors.axis,
                     fontSize: 11,
+                    fontFamily: "'Sarabun', sans-serif",
                   }}
                 />
                 <YAxis
                   domain={[0, 100]}
                   stroke={chartColors.axis}
-                  tick={{ fontSize: 11 }}
+                  tick={{ fontSize: 11, fontFamily: "'Sarabun', sans-serif" }}
                   unit="%"
                 />
                 <Tooltip
@@ -556,9 +565,14 @@ export function VirtualSimulator({ lang, theme }: VirtualSimulatorProps) {
                     borderColor: chartColors.tooltipBorder,
                     borderRadius: 12,
                     fontSize: 12,
+                    fontFamily: "'Sarabun', sans-serif",
                   }}
                 />
-                <Legend verticalAlign="top" height={38} wrapperStyle={{ fontSize: 11.5 }} />
+                <Legend
+                  verticalAlign="top"
+                  height={40}
+                  wrapperStyle={{ fontSize: 11.5, fontFamily: "'Sarabun', sans-serif" }}
+                />
                 <ReferenceLine y={50} stroke={chartColors.mutedLine} strokeDasharray="4 4" />
                 <ReferenceLine
                   x={storageHours}
@@ -744,18 +758,19 @@ export function VirtualSimulator({ lang, theme }: VirtualSimulatorProps) {
                 <XAxis
                   dataKey="hour"
                   stroke={chartColors.axis}
-                  tick={{ fontSize: 11 }}
+                  tick={{ fontSize: 11, fontFamily: "'Sarabun', sans-serif" }}
                   label={{
                     value: lang === 'th' ? 'เวลาเพาะงอก (ชั่วโมง)' : 'Germination Time (h)',
                     position: 'insideBottom',
                     offset: -16,
                     fill: chartColors.axis,
                     fontSize: 11,
+                    fontFamily: "'Sarabun', sans-serif",
                   }}
                 />
                 <YAxis
                   stroke={chartColors.axis}
-                  tick={{ fontSize: 11 }}
+                  tick={{ fontSize: 11, fontFamily: "'Sarabun', sans-serif" }}
                   unit={odePlotMode === 'length' ? ' mm' : ''}
                 />
                 <Tooltip
@@ -764,9 +779,14 @@ export function VirtualSimulator({ lang, theme }: VirtualSimulatorProps) {
                     borderColor: chartColors.tooltipBorder,
                     borderRadius: 12,
                     fontSize: 12,
+                    fontFamily: "'Sarabun', sans-serif",
                   }}
                 />
-                <Legend verticalAlign="top" height={38} wrapperStyle={{ fontSize: 11.5 }} />
+                <Legend
+                  verticalAlign="top"
+                  height={40}
+                  wrapperStyle={{ fontSize: 11.5, fontFamily: "'Sarabun', sans-serif" }}
+                />
                 {odePlotMode === 'length' ? (
                   <>
                     <Line

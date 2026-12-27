@@ -190,6 +190,7 @@ export function MolecularLab({ lang, theme }: MolecularLabProps) {
           const isNarrow = typeof window !== 'undefined' && window.innerWidth < 520;
           viewer.addLabel(isNarrow ? shortLabel : currentLang === 'th' ? group.labelTh : group.labelEn, {
             position: group.anchor,
+            font: 'Sarabun, sans-serif',
             fontSize: isNarrow ? 10 : 11,
             fontColor: labelInk,
             backgroundColor: labelBg,
@@ -205,6 +206,7 @@ export function MolecularLab({ lang, theme }: MolecularLabProps) {
               currentLang === 'th' ? 'C-3 β-OH (ฝา GID1)' : 'C-3 β-OH (GID1 Lid)',
               {
                 position: GA3_FUNCTIONAL_GROUPS.hydroxyl.anchorSecondary,
+                font: 'Sarabun, sans-serif',
                 fontSize: isNarrow ? 10 : 11,
                 fontColor: labelInk,
                 backgroundColor: labelBg,
@@ -295,6 +297,7 @@ export function MolecularLab({ lang, theme }: MolecularLabProps) {
         viewer.addLabel(
           currentLang === 'th' ? 'GA3 ในโพรงตัวรับ GID1' : 'Bound GA3 Ligand',
           {
+            font: 'Sarabun, sans-serif',
             fontSize: 11,
             fontColor: labelInk,
             backgroundColor: labelBg,
