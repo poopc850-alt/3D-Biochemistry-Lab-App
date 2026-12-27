@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --lab-canvas: #f5f7f5;
+  --lab-surface: #ffffff;
+  --lab-elevated: #eef2ef;
+  --lab-border: #dce3de;
+  --lab-border-strong: #c4d0c8;
+  --lab-ink: #111a16;
+  --lab-ink-secondary: #3f4f47;
+  --lab-ink-muted: #62736b;
+  --lab-accent: #0f7b56;
+  --lab-accent-soft: #e6f5ee;
+  --lab-teal: #0e7490;
+  --lab-amber: #b45309;
+  --lab-crimson: #be123c;
+  --lab-shadow: 0 1px 2px rgba(17, 26, 22, 0.05), 0 6px 20px rgba(17, 26, 22, 0.03);
+}
+
+.dark {
+  --lab-canvas: #0b100e;
+  --lab-surface: #121a16;
+  --lab-elevated: #19241e;
+  --lab-border: #24332b;
+  --lab-border-strong: #32473c;
+  --lab-ink: #edf3ef;
+  --lab-ink-secondary: #b9c9c0;
+  --lab-ink-muted: #7f9488;
+  --lab-accent: #2ec28b;
+  --lab-accent-soft: rgba(46, 194, 139, 0.14);
+  --lab-teal: #38bdf8;
+  --lab-amber: #f59e0b;
+  --lab-crimson: #fb7185;
+  --lab-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--lab-canvas);
+    color: var(--lab-ink);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--lab-canvas);
+    color: var(--lab-ink);
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+.lab-panel {
+  background-color: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  box-shadow: var(--lab-shadow);
+}
+
+.lab-subpanel {
+  background-color: var(--lab-elevated);
+  border: 1px solid var(--lab-border);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision scientific range slider */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--lab-border-strong);
+  outline: none;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--lab-accent);
+  border: 2px solid var(--lab-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].lab-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--lab-accent);
+  border: 2px solid var(--lab-surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+/* KaTeX theme harmony */
+.katex {
+  font-size: 1.03em;
+  color: inherit;
+}
+
+.katex-display {
+  margin: 0.45rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.15rem;
+}
+
+/* Safe area bottom padding for mobile nav */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Hide scrollbars cleanly where horizontal pills scroll on narrow screens */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
