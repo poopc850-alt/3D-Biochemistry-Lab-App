@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: '/3D-Biochemistry-Lab-App/',
   plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {

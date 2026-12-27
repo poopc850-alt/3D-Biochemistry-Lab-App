@@ -99,7 +99,9 @@ async function loadStructure(
   } catch {
     // Fall through gracefully to local 2ZSH fallback PDB
   }
-  const fallbackPdb = await fetch('/fallback/2zsh-lite.pdb').then((r) => r.text());
+  const fallbackPdb = await fetch(`${import.meta.env.BASE_URL}fallback/2zsh-lite.pdb`).then((r) =>
+    r.text()
+  );
   structureCache.complex = { data: fallbackPdb, source: 'offline' };
   return { data: fallbackPdb, format: 'pdb', source: 'offline' };
 }
